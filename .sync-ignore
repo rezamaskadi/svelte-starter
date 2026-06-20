@@ -1,0 +1,8 @@
+# .sync-ignore
+# List files or folders that should NOT be synced with web-starter-generator.
+# Use relative paths from the project root.
+# Blank lines and lines starting with # are ignored.
+
+# Example:
+# src/lib/utils.ts
+# src/lib/assets/custom-logo.png

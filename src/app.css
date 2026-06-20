@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.65rem;
+
+  /* Light Mode - Navy Theme */
+  --background: hsl(40 30% 96%);
+  --foreground: hsl(220 35% 20%);
+
+  --card: hsl(40 25% 98%);
+  --card-foreground: hsl(220 35% 20%);
+
+  --popover: hsl(40 25% 98%);
+  --popover-foreground: hsl(220 35% 20%);
+
+  /* Bright Blue Primary */
+  --primary: hsl(210 100% 50%);
+  --primary-foreground: hsl(0 0% 100%);
+
+  --secondary: #fb4141;
+  --secondary-foreground: hsl(40 30% 96%);
+
+  --muted: hsl(40 20% 92%);
+  --muted-foreground: hsl(220 25% 35%);
+
+  --accent: hsl(210 95% 45%);
+  --accent-foreground: hsl(0 0% 100%);
+
+  --destructive: hsl(0 65% 45%);
+  --destructive-foreground: hsl(0 0% 100%);
+
+  --border: hsl(40 25% 85%);
+  --input: hsl(40 20% 92%);
+  --ring: hsl(210 100% 50%);
+
+  /* Sidebar - Navy in both modes */
+  --sidebar: hsl(220 35% 20%);
+  --sidebar-foreground: hsl(40 30% 96%);
+  --sidebar-primary: hsl(210 100% 50%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(40 20% 92%);
+  --sidebar-accent-foreground: hsl(220 35% 20%);
+  --sidebar-border: hsl(220 25% 25%);
+  --sidebar-ring: hsl(210 100% 50%);
+
+  /* Login page gradient (Navy) */
+  --login-bg-from: hsl(220 35% 20%);
+  --login-bg-via: hsl(220 35% 25%);
+  --login-bg-to: hsl(220 35% 22%);
+
+  /* Chart Colors */
+  --chart-1: hsl(220 35% 20%); /* Navy */
+  --chart-2: hsl(210 100% 50%); /* Bright Blue */
+  --chart-3: hsl(40 30% 96%); /* Beige */
+  --chart-4: hsl(210 95% 45%); /* Darker Blue */
+  --chart-5: hsl(220 30% 30%); /* Light Navy */
+  --chart-6: hsl(16 90% 55%); /* Orange */
+  --chart-7: hsl(140 60% 40%); /* Green */
+  --chart-8: hsl(280 60% 60%); /* Purple */
+  --chart-9: hsl(0 70% 55%); /* Red */
+  --chart-10: hsl(50 90% 55%); /* Gold */
+  --chart-11: hsl(190 70% 40%); /* Teal */
+}
+
+.dark {
+  /* Dark Mode - Deep Navy Theme */
+  --background: hsl(220 35% 15%);
+  --foreground: hsl(40 30% 96%);
+
+  --card: hsl(220 35% 18%);
+  --card-foreground: hsl(40 30% 96%);
+
+  --popover: hsl(220 35% 18%);
+  --popover-foreground: hsl(40 30% 96%);
+
+  /* Bright Blue Primary - Slightly lighter for dark mode */
+  --primary: hsl(210 100% 50%);
+  --primary-foreground: hsl(0 0% 100%);
+
+  --secondary: #fb4141;
+  --secondary-foreground: hsl(220 35% 15%);
+
+  --muted: hsl(220 30% 25%);
+  --muted-foreground: hsl(40 20% 85%);
+
+  --accent: hsl(210 95% 55%);
+  --accent-foreground: hsl(0 0% 100%);
+
+  --destructive: hsl(0 65% 45%);
+  --destructive-foreground: hsl(0 0% 100%);
+
+  --border: hsl(220 25% 25%);
+  --input: hsl(220 30% 25%);
+  --ring: hsl(210 100% 60%);
+
+  /* Sidebar - Navy (slightly darker than background) */
+  --sidebar: hsl(220 35% 12%);
+  --sidebar-foreground: hsl(40 30% 96%);
+  --sidebar-primary: hsl(210 100% 60%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(220 30% 25%);
+  --sidebar-accent-foreground: hsl(40 30% 96%);
+  --sidebar-border: hsl(220 25% 25%);
+  --sidebar-ring: hsl(210 100% 60%);
+
+  /* Login page gradient (Darker Navy) */
+  --login-bg-from: hsl(220 35% 15%);
+  --login-bg-via: hsl(220 35% 18%);
+  --login-bg-to: hsl(220 35% 16%);
+
+  /* Chart Colors - Dark Mode */
+  --chart-1: hsl(220 35% 25%); /* Lighter Navy */
+  --chart-2: hsl(210 100% 60%); /* Brighter Blue */
+  --chart-3: hsl(40 30% 90%); /* Lighter Beige */
+  --chart-4: hsl(210 95% 55%); /* Lighter Blue */
+  --chart-5: hsl(220 30% 35%); /* Light Navy */
+  --chart-6: hsl(16 95% 60%); /* Orange */
+  --chart-7: hsl(140 70% 45%); /* Green */
+  --chart-8: hsl(280 70% 65%); /* Purple */
+  --chart-9: hsl(0 80% 60%); /* Red */
+  --chart-10: hsl(50 95% 62%); /* Gold */
+  --chart-11: hsl(190 80% 45%); /* Teal */
+}
+
+/* Theme Mapping */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Chart Colors */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-chart-9: var(--chart-9);
+  --color-chart-10: var(--chart-10);
+  --color-chart-11: var(--chart-11);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Button Hover Effect */
+.btn[data-variant="default"] {
+  @apply transition-colors duration-200;
+  @apply hover:bg-primary/85;
+}
+
+/* Login Page Background */
+.login-page {
+  @apply bg-gradient-to-b from-[var(--login-bg-from)] via-[var(--login-bg-via)] to-[var(--login-bg-to)];
+}
+
+/* Login Form Accent */
+.login-form {
+  @apply border-primary/20;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  @apply bg-sidebar text-sidebar-foreground;
+}
+
+/* Sidebar Submenu Vertical Line */
+[data-sidebar="menu-sub"] {
+  @apply border-l-primary/50;
+}

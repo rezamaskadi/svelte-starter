@@ -1,0 +1,15 @@
+<script lang="ts">
+	import * as Empty from '$lib/components/ui/empty';
+</script>
+
+<Empty.Root>
+	<Empty.Header>
+		<Empty.Title>404 - Not Found</Empty.Title>
+		<Empty.Description>The page you're looking for doesn't exist.</Empty.Description>
+	</Empty.Header>
+	<Empty.Content>
+		<Empty.Description>
+			Need help? <a href="#/">Contact support</a>
+		</Empty.Description>
+	</Empty.Content>
+</Empty.Root>
